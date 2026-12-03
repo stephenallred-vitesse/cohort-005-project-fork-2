@@ -9,15 +9,12 @@ import {
   describeNoteDraft,
   type NoteDraft,
   type NoteDraftStatus,
+  type SavedNote,
 } from "~/modules/lesson-notes";
 
 // Laid out like the Questions & Discussion card at the foot of the lesson, so
 // the two read as one set of tools rather than two different designs.
-export function LessonNote({
-  note,
-}: {
-  note: { body: string; updatedAt: string } | null | undefined;
-}) {
+export function LessonNote({ note }: { note: SavedNote | null | undefined }) {
   const fetcher = useFetcher<{ ok: boolean; error?: string }>();
   const [draft, setDraft] = useState(note?.body ?? "");
   const draftState = describeNoteDraft({

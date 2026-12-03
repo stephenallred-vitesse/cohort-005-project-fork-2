@@ -1,8 +1,10 @@
 import { MAX_NOTE_LENGTH } from "~/lib/notes";
 
+export type SavedNote = { body: string; updatedAt: string };
+
 export type NoteDraftInput = {
   /** The Note as last saved, or null when the Student has not written one. */
-  saved: { body: string; updatedAt: string } | null;
+  saved: SavedNote | null;
   /** What is in the editor now. */
   draft: string;
   saving: boolean;
@@ -52,7 +54,7 @@ function statusOf({
   error,
   changed,
 }: {
-  saved: NoteDraftInput["saved"];
+  saved: SavedNote | null;
   saving: boolean;
   error?: string;
   changed: boolean;
