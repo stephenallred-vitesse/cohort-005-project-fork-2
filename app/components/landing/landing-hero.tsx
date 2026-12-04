@@ -97,10 +97,9 @@ function StatsRow({ stats }: { stats: LandingStat[] }) {
   return (
     <dl className="mt-14 flex flex-wrap gap-x-10 gap-y-6 border-t border-border pt-8">
       {stats.map((stat) => (
-        <div key={stat.label}>
-          <dt className="sr-only">{stat.label}</dt>
+        <div key={stat.label} className="flex flex-col-reverse">
+          <dt className="mt-1 text-sm text-muted-foreground">{stat.label}</dt>
           <dd className="text-3xl font-bold tracking-tight">{stat.value}</dd>
-          <dd className="mt-1 text-sm text-muted-foreground">{stat.label}</dd>
         </div>
       ))}
     </dl>
